@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speichenwerk Münster — Fahrradmanufaktur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident craft shop, precise like a spec sheet, friendly like a local. IDEA: a bike builder's workbench: the bike is drawn live as you choose parts.
+   PICTURE: a large SVG bike that changes colour, bars, rack, fenders and battery. COLOUR: Promenade green, white, signal orange.
+   TYPE: Archivo expanded for titles, Inter for text. LAYOUT: hero with live bike, configurator, workshop, calendar, AI assistant, owner dashboard on #dashboard. */
+:root{color-scheme:light;--bg:#ffffff;--soft:#f2f4f1;--ink:#111513;--mute:#58605b;--green:#0f3d2e;--green2:#0a2b20;--orange:#ff5a1f;--orange2:#ff7a45;--line:#dde3de;--head:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:800;font-stretch:112%;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--orange);color:#fff;font:700 15px var(--body);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--orange2);transform:translateY(-1px)}
+.btn.dark{background:var(--ink)}.btn.dark:hover{background:#2a302d}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+input,select,textarea{color:var(--ink);background-color:#fff;caret-color:var(--orange);-webkit-text-fill-color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#8a928d;-webkit-text-fill-color:#8a928d}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sec{padding:clamp(56px,8vw,104px) 0}
+.sec h2{font-size:clamp(30px,4.4vw,54px)}
+.k{color:var(--orange);font-weight:700;font-size:15px;margin-bottom:10px}
+.lead{color:var(--mute);font-size:17px;max-width:60ch;margin-top:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--ink);color:#fff;font-size:13px;font-weight:600;text-align:center;padding:7px 12px}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 19px var(--head);font-stretch:112%;letter-spacing:-.01em}
+.logo small{display:block;font:500 11px var(--body);color:var(--mute);letter-spacing:.02em}
+.logo svg{width:36px;height:36px}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}.nav a:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:10px}
+.lng{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px}
+.lng button{background:none;border:0;font:700 12px var(--body);color:var(--mute);padding:7px 10px;border-radius:7px;cursor:pointer;min-height:32px}
+.lng button[aria-pressed=true]{background:var(--green);color:#fff}
+.dash{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700;font-size:14px}
+.dash .sh{display:none}
+.dash i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+@media(max-width:1080px){.nav{display:none}.tools{margin-left:auto}}
+@media(max-width:560px){.logo small,.hdr .btn{display:none}.dash .lg{display:none}.dash .sh{display:inline}.dash{padding:0 12px}}
+@media(max-width:400px){.logo span{display:none}}
+</style>
+<div class="demo"><span data-de="Demo-Projekt: fiktive Fahrradmanufaktur für ein Portfolio" data-en="Demo project: a fictional bike workshop made for a portfolio">Demo-Projekt: fiktive Fahrradmanufaktur für ein Portfolio</span> · <a href="https://claude.ai/artifact/DkrXQCpa8zH82LeHQLeups" target="_blank" rel="noopener" data-de="gebaut von Luco" data-en="built by Luco">gebaut von Luco</a></div>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Speichenwerk"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#0f3d2e" stroke-width="4"/><g stroke="#0f3d2e" stroke-width="1.6"><line x1="20" y1="5" x2="20" y2="35"/><line x1="5" y1="20" x2="35" y2="20"/><line x1="9.4" y1="9.4" x2="30.6" y2="30.6"/><line x1="30.6" y1="9.4" x2="9.4" y2="30.6"/></g><circle cx="20" cy="20" r="5" fill="#ff5a1f"/></svg><span>Speichenwerk<small data-de="Fahrradmanufaktur · Münster" data-en="Bike workshop · Münster">Fahrradmanufaktur · Münster</small></span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#konfig" data-de="Konfigurator" data-en="Configurator">Konfigurator</a>
+    <a href="#werkstatt" data-de="Werkstatt" data-en="Workshop">Werkstatt</a>
+    <a href="#termin" data-de="Termin" data-en="Booking">Termin</a>
+    <a href="#assistent" data-de="Assistent" data-en="Assistant">Assistent</a>
+  </nav>
+  <div class="tools">
+    <div class="lng" role="group" aria-label="Language"><button type="button" id="l-de" aria-pressed="true">DE</button><button type="button" id="l-en" aria-pressed="false">EN</button></div>
+    <a class="dash" href="#dashboard"><i></i><span class="lg" data-de="Inhaber-Ansicht" data-en="Owner view">Inhaber-Ansicht</span><span class="sh" data-de="Inhaber" data-en="Owner">Inhaber</span></a>
+    <a class="btn sm" href="#termin" data-de="Termin buchen" data-en="Book now">Termin buchen</a>
+  </div>
+</div></header>
+
+<main id="site">
+<style>
+.hero{background:var(--green);color:#fff;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 78% 60%,rgba(255,255,255,.10),transparent 60%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:min(80vh,680px);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(40px,6vw,78px)}
+.hero h1 em{font-style:normal;color:var(--orange2)}
+.hero .lead{color:#cfe0d7}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .btn.ghost{color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px}
+.stats b{display:block;font:800 26px var(--head);font-stretch:112%}
+.stats span{color:#b8cdc2;font-size:14px}
+.stage{position:relative}
+.stage svg{width:100%;height:auto;display:block}
+.swatches{display:flex;gap:10px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,.35);cursor:pointer;background:var(--c);padding:0}
+.sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--orange)}
+.hint{text-align:center;color:#b8cdc2;font-size:13px;margin-top:8px}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0}.stage{order:-1}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="k" style="color:var(--orange2)" data-de="Fahrradmanufaktur in Münster" data-en="Bike workshop in Münster">Fahrradmanufaktur in Münster</p>
+    <h1><span data-de="Deine Leeze." data-en="Your Leeze.">Deine Leeze.</span> <em data-de="Gebaut in Münster." data-en="Built in Münster.">Gebaut in Münster.</em></h1>
+    <p class="lead" data-de="Stell dein Rad online zusammen, frag unseren digitalen Assistenten und buch die Probefahrt direkt im Kalender. Gebaut, eingestellt und gewartet in unserer Werkstatt." data-en="Configure your bike online, ask our digital assistant and book a test ride straight in the calendar. Built, fitted and serviced in our workshop.">Stell dein Rad online zusammen, frag unseren digitalen Assistenten und buch die Probefahrt direkt im Kalender. Gebaut, eingestellt und gewartet in unserer Werkstatt.</p>
+    <div class="cta"><a class="btn" href="#konfig" data-de="Rad konfigurieren" data-en="Configure a bike">Rad konfigurieren</a><a class="btn ghost" href="#assistent" data-de="Assistent testen" data-en="Try the assistant">Assistent testen</a></div>
+    <div class="stats"><div><b class="num" data-de="ab 1.290 €" data-en="from €1,290">ab 1.290 €</b><span data-de="Stadtrad, handmontiert" data-en="city bike, hand-built">Stadtrad, handmontiert</span></div><div><b>24 h</b><span data-de="Express-Reparatur" data-en="express repair">Express-Reparatur</span></div><div><b data-de="Dienstrad" data-en="Lease">Dienstrad</b><span data-de="Leasing möglich" data-en="bike leasing possible">Leasing möglich</span></div></div>
+  </div>
+  <div class="stage"><svg id="heroBike" viewBox="0 0 600 380" role="img" aria-label="Fahrrad-Vorschau"></svg>
+    <div class="swatches" id="heroSw"></div><p class="hint" data-de="Tipp: Farbe antippen, das Rad ändert sich live." data-en="Tip: tap a colour, the bike changes live.">Tipp: Farbe antippen, das Rad ändert sich live.</p></div>
+</div></section>
+
+<style>
+.cfg .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
+.preview{background:var(--soft);border-radius:24px;padding:clamp(16px,3vw,32px);position:sticky;top:90px}
+.preview svg{width:100%;height:auto;display:block}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.spec div{background:#fff;border-radius:14px;padding:12px 14px}
+.spec span{display:block;color:var(--mute);font-size:12px}.spec b{font-size:15px}
+.ctrl{display:grid;gap:22px}
+.grp h3{font:700 15px var(--body);margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
+.grp h3 span{color:var(--mute);font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{border-color:#b9c4bd}
+.opt[aria-pressed=true],.opt:has(input:checked){border-color:var(--green);background:#eef5f1;box-shadow:inset 0 0 0 1px var(--green)}
+.opt b{display:block;font-size:15px}.opt small{color:var(--mute);font-size:13px}
+.opt input{width:20px;height:20px;accent-color:var(--green);flex:none}
+.opt .pr{font-weight:700;white-space:nowrap}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.colors{display:flex;flex-wrap:wrap;gap:10px}
+.colors .sw{border-color:var(--line);width:42px;height:42px}
+.colors .sw[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--green)}
+input[type=range]{width:100%;accent-color:var(--green);height:32px}
+.sizeout{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.total{background:var(--green);color:#fff;border-radius:20px;padding:20px;display:grid;gap:12px}
+.total .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.total .big{font:800 34px var(--head);font-stretch:112%}
+.total small{color:#b8cdc2}
+.total .acts{display:flex;flex-wrap:wrap;gap:10px}
+.total .btn.ghost{color:#fff}
+.toast{min-height:20px;font-size:14px;color:#ffd0bc;font-weight:600}
+@media(max-width:900px){.cfg .grid{grid-template-columns:1fr}.preview{position:static}.cols3{grid-template-columns:1fr}}
+</style>
+<section class="sec cfg" id="konfig"><div class="wrap">
+  <p class="k" data-de="Konfigurator" data-en="Configurator">Konfigurator</p>
+  <h2 data-de="Bau dir dein Rad, Teil für Teil" data-en="Build your bike, part by part">Bau dir dein Rad, Teil für Teil</h2>
+  <p class="lead" data-de="Jede Auswahl ändert die Zeichnung, den Preis und die Lieferzeit sofort. Die Rahmengröße rechnen wir aus deiner Körpergröße." data-en="Every choice changes the drawing, price and delivery time instantly. We work out the frame size from your height.">Jede Auswahl ändert die Zeichnung, den Preis und die Lieferzeit sofort. Die Rahmengröße rechnen wir aus deiner Körpergröße.</p>
+  <div class="grid">
+    <div class="preview"><svg id="cfgBike" viewBox="0 0 600 380" role="img" aria-label="Konfiguriertes Fahrrad"></svg>
+      <div class="spec"><div><span data-de="Rahmengröße" data-en="Frame size">Rahmengröße</span><b id="sSize"></b></div><div><span data-de="Gewicht ca." data-en="Weight approx.">Gewicht ca.</span><b id="sWeight"></b></div><div><span data-de="Lieferzeit" data-en="Delivery">Lieferzeit</span><b id="sTime"></b></div></div></div>
+    <div class="ctrl">
+      <div class="grp"><h3 data-de="1 · Modell" data-en="1 · Model">1 · Modell</h3><div class="opts" id="oModel"></div></div>
+      <div class="grp"><h3><span data-de="2 · Farbe" data-en="2 · Colour" style="color:var(--ink);font-weight:700">2 · Farbe</span><span id="colName"></span></h3><div class="colors" id="oColor"></div></div>
+      <div class="grp"><h3><span data-de="3 · Deine Körpergröße" data-en="3 · Your height" style="color:var(--ink);font-weight:700">3 · Deine Körpergröße</span><span class="num" id="hVal"></span></h3><input type="range" id="height" min="150" max="205" step="1" aria-label="Körpergröße in cm"><div class="sizeout"><span>150 cm</span><span id="sizeNote"></span><span>205 cm</span></div></div>
+      <div class="grp"><h3 data-de="4 · Antrieb" data-en="4 · Drivetrain">4 · Antrieb</h3><div class="opts" id="oDrive"></div></div>
+      <div class="grp"><h3 data-de="5 · Extras" data-en="5 · Extras">5 · Extras</h3><div class="opts" id="oExtras"></div></div>
+      <div class="total" aria-live="polite">
+        <div class="row"><span data-de="Dein Rad" data-en="Your bike">Dein Rad</span><span class="big num" id="price"></span></div>
+        <div class="row"><small id="lease"></small><small id="inclVat" data-de="inkl. MwSt." data-en="incl. VAT">inkl. MwSt.</small></div>
+        <div class="acts"><button class="btn" type="button" id="toBook" data-de="Probefahrt buchen" data-en="Book a test ride">Probefahrt buchen</button><button class="btn ghost" type="button" id="request" data-de="Unverbindlich anfragen" data-en="Request a quote">Unverbindlich anfragen</button></div>
+        <div class="toast" id="cfgToast" role="status"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ws{background:var(--soft)}
+.ws .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pics{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.pics img{border-radius:20px;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.pics img:first-child{aspect-ratio:auto;grid-row:span 2;height:100%}
+.svc{border-top:1px solid var(--line);margin-top:26px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.srow b{font-weight:700}.srow span{display:block;color:var(--mute);font-size:14px}
+.srow em{font-style:normal;font-weight:800;font-family:var(--head);font-stretch:112%;white-space:nowrap}
+.badge{display:inline-block;background:var(--orange);color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:2px 8px;margin-left:6px;vertical-align:2px}
+@media(max-width:900px){.ws .grid{grid-template-columns:1fr}}
+</style>
+<section class="sec ws" id="werkstatt"><div class="wrap grid">
+  <div class="pics"><img src="img/hands.jpg" alt="Mechaniker montiert ein Tretlager" loading="lazy"><img src="img/tools.jpg" alt="Werkzeugwand der Werkstatt" loading="lazy" style="aspect-ratio:4/3"></div>
+  <div>
+    <p class="k" data-de="Werkstatt" data-en="Workshop">Werkstatt</p>
+    <h2 data-de="Reparatur ohne Wartezimmer" data-en="Repairs without the waiting room">Reparatur ohne Wartezimmer</h2>
+    <p class="lead" data-de="Termin online buchen, Rad bringen, Status per SMS bekommen. Alle Marken, auch E-Bikes. Festpreise, damit es keine Überraschung gibt." data-en="Book online, drop off your bike, get status updates by text. All brands, e-bikes too. Fixed prices, so there are no surprises.">Termin online buchen, Rad bringen, Status per SMS bekommen. Alle Marken, auch E-Bikes. Festpreise, damit es keine Überraschung gibt.</p>
+    <div class="svc" id="svcList"></div>
+  </div>
+</div></section>
+
+<style>
+.cal .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.types button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:600 14px var(--body);cursor:pointer;color:var(--ink)}
+.types button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.week{display:grid;grid-template-columns:repeat(6,minmax(96px,1fr));gap:10px;margin-top:20px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{scroll-snap-align:start;background:var(--soft);border-radius:16px;padding:10px;display:grid;gap:6px;align-content:start}
+.day h3{font:700 14px var(--body);text-align:center;padding:4px 0 6px}.day h3 span{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.slot{min-height:40px;border-radius:10px;border:1.5px solid transparent;background:#fff;font:600 14px var(--body);cursor:pointer;color:var(--ink)}
+.slot:hover{border-color:var(--green)}
+.slot:disabled{background:transparent;color:#a8b0ab;text-decoration:line-through;cursor:not-allowed;border-color:transparent}
+.slot[aria-pressed=true]{background:var(--orange);color:#fff}
+.bform{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;margin-top:22px;align-items:end;background:var(--soft);padding:16px;border-radius:18px}
+.bform label{display:grid;gap:6px;font-size:13px;font-weight:700}
+.bform input{min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:500 16px var(--body);width:100%;background:#fff}
+.bform .sel{min-height:48px;display:flex;align-items:center;padding:0 12px;border-radius:12px;background:#fff;border:1.5px dashed var(--line);font-weight:600}
+.bmsg{margin-top:12px;font-weight:600;min-height:22px}.bmsg.ok{color:#17703f}.bmsg.err{color:#b42318}
+@media(max-width:900px){.bform{grid-template-columns:1fr}}
+</style>
+<section class="sec cal" id="termin"><div class="wrap">
+  <div class="head"><div><p class="k" data-de="Termin" data-en="Booking">Termin</p><h2 data-de="Freien Termin wählen" data-en="Pick a free slot">Freien Termin wählen</h2></div><p class="lead" style="margin:0" data-de="Mo–Fr 9–18 Uhr, Sa 10–14 Uhr. Durchgestrichene Zeiten sind schon vergeben." data-en="Mon–Fri 9am–6pm, Sat 10am–2pm. Crossed-out times are already taken.">Mo–Fr 9–18 Uhr, Sa 10–14 Uhr. Durchgestrichene Zeiten sind schon vergeben.</p></div>
+  <div class="types" id="types" role="group" aria-label="Terminart"></div>
+  <div class="week" id="week"></div>
+  <form class="bform" id="bform" novalidate>
+    <div><span style="font-size:13px;font-weight:700;display:block;margin-bottom:6px" data-de="Gewählt" data-en="Selected">Gewählt</span><div class="sel" id="selTxt">—</div></div>
+    <label><span data-de="Name" data-en="Name">Name</span><input name="name" autocomplete="name" maxlength="60" required></label>
+    <label><span data-de="Telefon oder E-Mail" data-en="Phone or email">Telefon oder E-Mail</span><input name="contact" autocomplete="email" maxlength="80" required></label>
+    <button class="btn" type="submit" data-de="Verbindlich buchen" data-en="Confirm booking">Verbindlich buchen</button>
+  </form>
+  <p class="bmsg" id="bmsg" role="status"></p>
+</div></section>
+
+<style>
+.ai{background:var(--green);color:#fff}
+.ai .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ai .lead{color:#cfe0d7}
+.ai ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ai li{display:flex;gap:12px;color:#e3eee8}
+.ai li::before{content:"";flex:none;width:22px;height:22px;border-radius:7px;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:2px}
+.chat{background:#fff;color:var(--ink);border-radius:24px;display:flex;flex-direction:column;height:min(640px,78vh);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.chat .bar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chat .av{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center}
+.chat .bar b{display:block}.chat .bar small{color:var(--mute)}
+.mode{margin-left:auto;font-size:12px;font-weight:700;border-radius:8px;padding:4px 9px;background:#eef5f1;color:var(--green);white-space:nowrap}
+.mode.off{background:#fff1e9;color:#a8400f}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:11px 15px;border-radius:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:5px}
+.m.me{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.m.tool{align-self:flex-start;background:#fff1e9;color:#a8400f;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 18px 10px}
+.chips button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:38px;padding:0 14px;font:600 13px var(--body);cursor:pointer;color:var(--ink)}
+.chips button:hover{border-color:var(--green)}
+.inp{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.inp input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:500 16px var(--body)}
+.inp .btn{min-height:48px}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px)}}
+.disc{font-size:12px;color:#b8cdc2;margin-top:18px}
+@media(max-width:900px){.ai .grid{grid-template-columns:1fr}}
+</style>
+<section class="sec ai" id="assistent"><div class="wrap grid">
+  <div>
+    <p class="k" style="color:var(--orange2)" data-de="Assistent (Demo)" data-en="Assistant (demo)">Assistent (Demo)</p>
+    <h2 data-de="So könnte dein digitaler Assistent arbeiten" data-en="How your digital assistant could work">So könnte dein digitaler Assistent arbeiten</h2>
+    <p class="lead" data-de="Das ist eine Demo mit vorbereiteten Antworten, keine echte KI. Trotzdem nutzt Speiche die echten Funktionen dieser Seite: Er stellt den Konfigurator ein, rechnet die Rahmengröße aus und zeigt freie Termine." data-en="This is a demo with prepared answers, not real AI. Still, Speiche uses this page's real functions: it sets up the configurator, works out the frame size and shows free slots.">Das ist eine Demo mit vorbereiteten Antworten, keine echte KI. Trotzdem nutzt Speiche die echten Funktionen dieser Seite: Er stellt den Konfigurator ein, rechnet die Rahmengröße aus und zeigt freie Termine.</p>
+    <ul>
+      <li data-de="Erkennt Körpergröße, E-Bike-Wunsch, Preisfragen und Terminwünsche" data-en="Recognises height, e-bike wishes, price questions and booking requests">Erkennt Körpergröße, E-Bike-Wunsch, Preisfragen und Terminwünsche</li>
+      <li data-de="Stellt Rad, Farbe und Extras live im Konfigurator ein" data-en="Sets bike, colour and extras live in the configurator">Stellt Rad, Farbe und Extras live im Konfigurator ein</li>
+      <li data-de="Zeigt freie Termine direkt aus dem Kalender" data-en="Shows free slots straight from the calendar">Zeigt freie Termine direkt aus dem Kalender</li>
+      <li data-de="Antwortet auf Deutsch und Englisch" data-en="Answers in German and English">Antwortet auf Deutsch und Englisch</li>
+    </ul>
+    <p class="disc" data-de="Hinweis: Demo mit vorbereiteten Antworten. In einem echten Projekt antwortet hier ein KI-Modell über eine sichere Schnittstelle und kann auch Termine buchen." data-en="Note: demo with prepared answers. In a real project an AI model answers here through a secure interface and can also book appointments.">Hinweis: Demo mit vorbereiteten Antworten. In einem echten Projekt antwortet hier ein KI-Modell über eine sichere Schnittstelle und kann auch Termine buchen.</p>
+  </div>
+  <div class="chat" role="region" aria-label="Chat">
+    <div class="bar"><div class="av"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#fff" stroke-width="4"/><circle cx="20" cy="20" r="5" fill="#ff5a1f"/></svg></div><div><b>Speiche</b><small data-de="Werkstatt-Assistent" data-en="Workshop assistant">Werkstatt-Assistent</small></div><span class="mode" id="mode"></span></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="inp" id="cform"><input id="cin" autocomplete="off" maxlength="500" aria-label="Nachricht"><button class="btn" type="submit" data-de="Senden" data-en="Send">Senden</button></form>
+  </div>
+</div></section>
+
+<style>
+.ms{position:relative;min-height:420px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.ms img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ms::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,43,32,.92),rgba(10,43,32,.35) 70%)}
+.ms .wrap{position:relative;z-index:1;padding-top:80px;padding-bottom:56px;width:100%}
+.ms h2{font-size:clamp(28px,4vw,48px);max-width:16ch}
+.ms .lead{color:#dde9e2}
+.ms .addr{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}
+.ms .addr span{display:block;color:#b8cdc2;font-size:13px}
+.foot{background:var(--green2);color:#a9c0b4;font-size:13px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:30px}
+</style>
+<section class="ms" id="kontakt"><img src="img/muenster.jpg" alt="Straße in Münster mit Blick auf eine Kirchturmspitze" loading="lazy"><div class="wrap">
+  <h2 data-de="Mitten in Münster, zwischen Promenade und Aasee" data-en="Right in Münster, between the Promenade and the Aasee">Mitten in Münster, zwischen Promenade und Aasee</h2>
+  <p class="lead" data-de="Mit dem Rad in fünf Minuten aus der Innenstadt. Parken für Lastenräder direkt vor der Tür." data-en="Five minutes by bike from the city centre. Cargo bike parking right outside.">Mit dem Rad in fünf Minuten aus der Innenstadt. Parken für Lastenräder direkt vor der Tür.</p>
+  <div class="addr"><div><span data-de="Adresse (Demo)" data-en="Address (demo)">Adresse (Demo)</span><b data-de="Münster, Innenstadt" data-en="Münster, city centre">Münster, Innenstadt</b></div><div><span data-de="Telefon (Demo)" data-en="Phone (demo)">Telefon (Demo)</span><b>+49 251 000000</b></div><div><span data-de="Öffnungszeiten" data-en="Opening hours">Öffnungszeiten</span><b data-de="Mo–Fr 9–18 · Sa 10–14" data-en="Mon–Fri 9–6 · Sat 10–2">Mo–Fr 9–18 · Sa 10–14</b></div></div>
+</div></section>
+<footer class="foot"><div class="wrap"><span>© 2026 Speichenwerk · <span data-de="fiktive Marke, Demo von Luco" data-en="fictional brand, demo by Luco">fiktive Marke, Demo von Luco</span></span><span data-de="Fotos: Unsplash · Illustrationen: eigene SVG" data-en="Photos: Unsplash · Illustrations: custom SVG">Fotos: Unsplash · Illustrationen: eigene SVG</span></div></footer>
+</main>
+
+<style>
+#dashboard{background:var(--soft);padding:28px 0 64px;min-height:calc(100vh - 100px)}
+.dtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+.dtop h1{font-size:clamp(26px,3vw,38px)}
+.dtop p{color:var(--mute);font-size:13px;margin-top:6px}
+.dacts{display:flex;flex-wrap:wrap;gap:10px}
+.dacts .btn.ghost{color:var(--ink)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.kp div{background:#fff;border-radius:18px;padding:16px 18px;border:1px solid var(--line)}
+.kp span{color:var(--mute);font-size:13px}.kp b{display:block;font:800 28px var(--head);font-stretch:112%;margin-top:2px}
+.kp small{font-weight:700;font-size:12px}.up{color:#17703f}.dn{color:#b42318}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.card2{background:#fff;border-radius:20px;border:1px solid var(--line);padding:18px}
+.card2 h3{font:700 16px var(--body);margin-bottom:12px;display:flex;justify-content:space-between;gap:10px}
+.card2 h3 span{color:var(--mute);font-weight:500;font-size:13px}
+.fig{position:relative;height:260px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.share{display:grid;gap:12px}
+.share .r{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.share .t{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.share .t i{display:block;height:100%;background:var(--green);border-radius:6px}
+.share .r b{text-align:right;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right}
+td select{min-height:36px;border:1.5px solid var(--line);border-radius:8px;font:600 13px var(--body);padding:0 6px;background:#fff;max-width:100%}
+.scroll{overflow-x:auto}
+.tl{display:grid;gap:8px}
+.tl div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px}
+.tl b{font-variant-numeric:tabular-nums}.tl small{color:var(--mute);display:block}
+.tl .new{background:#fff1e9}
+@media(max-width:980px){.dgrid{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.hide-s{display:none}}
+</style>
+<main id="dashboard" hidden><div class="wrap">
+  <div class="dtop"><div><h1 data-de="Inhaber-Ansicht" data-en="Owner view">Inhaber-Ansicht</h1><p data-de="Demo-Daten, gespeichert nur in deinem Browser. Neue Anfragen und Termine von der Website und vom Assistenten erscheinen hier sofort." data-en="Demo data, stored only in your browser. New requests and bookings from the website and the assistant appear here instantly.">Demo-Daten, gespeichert nur in deinem Browser. Neue Anfragen und Termine von der Website und vom Assistenten erscheinen hier sofort.</p></div>
+  <div class="dacts"><a class="btn ghost sm" href="#top" data-de="← Zur Website" data-en="← To website">← Zur Website</a><button class="btn ghost sm" type="button" id="reset" data-de="Demo zurücksetzen" data-en="Reset demo">Demo zurücksetzen</button></div></div>
+  <div class="kp" id="kpis"></div>
+  <div class="dgrid">
+    <div class="card2"><h3><span style="color:var(--ink);font-weight:700;font-size:16px" data-de="Umsatz pro Woche" data-en="Revenue per week">Umsatz pro Woche</span><span data-de="letzte 12 Wochen" data-en="last 12 weeks">letzte 12 Wochen</span></h3><div class="fig"><svg id="chart" aria-label="Umsatz-Diagramm"></svg></div></div>
+    <div class="card2"><h3 data-de="Verkäufe nach Modell" data-en="Sales by model">Verkäufe nach Modell</h3><div class="share" id="share"></div><h3 style="margin-top:22px" data-de="Werkstatt-Auslastung diese Woche" data-en="Workshop load this week">Werkstatt-Auslastung diese Woche</h3><div class="share" id="load"></div></div>
+    <div class="card2"><h3><span style="color:var(--ink);font-weight:700;font-size:16px" data-de="Aufträge und Anfragen" data-en="Orders and requests">Aufträge und Anfragen</span><span id="ordCount"></span></h3><div class="scroll"><table><thead><tr><th data-de="Kunde" data-en="Customer">Kunde</th><th class="hide-s" data-de="Rad" data-en="Bike">Rad</th><th class="r" data-de="Betrag" data-en="Amount">Betrag</th><th data-de="Status" data-en="Status">Status</th></tr></thead><tbody id="orders"></tbody></table></div></div>
+    <div class="card2"><h3 data-de="Nächste Termine" data-en="Upcoming bookings">Nächste Termine</h3><div class="tl" id="tl"></div></div>
+  </div>
+</div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+let L="de";try{const s=localStorage.getItem("sw-lang");if(s==="de"||s==="en")L=s;}catch(e){}
+const eur=n=>L==="de"?(Math.round(n)).toLocaleString("de-DE")+" €":"€"+(Math.round(n)).toLocaleString("en-GB");
+
+/* ---------- catalogue ---------- */
+const MODELS={city:{p:1290,kg:14.5,wk:3,de:["Stadtrad „Promenade“","Aufrecht, robust, für jeden Tag"],en:["City bike “Promenade”","Upright, sturdy, for every day"]},
+ gravel:{p:1690,kg:10.2,wk:4,de:["Gravel „Aasee“","Schnell auf Asphalt und Schotter"],en:["Gravel “Aasee”","Fast on tarmac and gravel"]},
+ ebike:{p:3290,kg:22.8,wk:5,de:["E-Bike „Kiepenkerl“","Mittelmotor, 625 Wh, bis 25 km/h"],en:["E-bike “Kiepenkerl”","Mid motor, 625 Wh, up to 25 km/h"]}};
+const COLORS={green:["#1f6b4f","Promenadengrün","Promenade green"],orange:["#ff5a1f","Signalorange","Signal orange"],black:["#1b1e1d","Mattschwarz","Matte black"],sand:["#c9b48a","Sandstein","Sandstone"],blue:["#2f5fd0","Aaseeblau","Lake blue"],red:["#b8232f","Backsteinrot","Brick red"]};
+const DRIVES={hub8:{p:0,kg:0,wk:0,de:["8-Gang-Nabe","wartungsarm, mit Kette"],en:["8-speed hub","low maintenance, chain"]},
+ x11:{p:240,kg:-0.6,wk:0,de:["11-fach Kettenschaltung","sportlich, große Bandbreite"],en:["11-speed derailleur","sporty, wide range"]},
+ belt:{p:890,kg:0.3,wk:1,de:["Riemen + 14-Gang-Nabe","sauber, leise, fast wartungsfrei"],en:["Belt + 14-speed hub","clean, quiet, almost no upkeep"]}};
+const EXTRAS={rack:{p:79,kg:0.9,de:"Gepäckträger",en:"Rear rack"},fenders:{p:49,kg:0.6,de:"Schutzbleche",en:"Mudguards"},light:{p:119,kg:0.4,de:"Dynamo-Lichtanlage",en:"Dynamo lights"},lock:{p:39,kg:0.5,de:"Rahmenschloss",en:"Frame lock"},kid:{p:29,kg:0.2,de:"Kindersitz-Halterung",en:"Child seat mount"}};
+const SERVICES=[["inspect","Inspektion","Service check","Bremsen, Schaltung, Lager, Kette – inkl. Probefahrt","Brakes, gears, bearings, chain – incl. test ride",69],
+ ["express","Express-Reparatur","Express repair","Heute bringen, morgen fahren","Drop off today, ride tomorrow",29,1],
+ ["ebike","E-Bike-Check","E-bike check","Software-Update, Akku-Test, Motor-Diagnose","Software update, battery test, motor diagnostics",89],
+ ["fit","Bike-Fitting","Bike fitting","Sitzposition vermessen und einstellen, 60 Min.","Measure and set your riding position, 60 min",119],
+ ["test","Probefahrt","Test ride","Jedes Modell aus dem Konfigurator, 30 Min.","Any configurator model, 30 min",0]];
+const TYPES=["test","inspect","ebike","fit"];
+function sizeFor(h){return h<165?["S","48 cm"]:h<175?["M","52 cm"]:h<186?["L","56 cm"]:["XL","60 cm"];}
+
+/* ---------- state ---------- */
+const CKEY="sw-cfg-v1",DKEY="sw-data-v1";
+let cfg={model:"city",color:"green",drive:"hub8",extras:["fenders","light"],height:178};
+try{const c=JSON.parse(localStorage.getItem(CKEY)||"null");if(c&&MODELS[c.model])cfg=Object.assign(cfg,c);}catch(e){}
+function seedData(){const t=new Date(),d=n=>{const x=new Date(t);x.setDate(x.getDate()+n);return ymd(x);};
+ return{orders:[{id:"o1",name:"Jana K.",bike:"E-Bike Kiepenkerl · L",amt:3617,st:2,ts:Date.now()-5*864e5},{id:"o2",name:"Mehmet A.",bike:"Gravel Aasee · M",amt:1930,st:1,ts:Date.now()-3*864e5},{id:"o3",name:"Familie Börger",bike:"Stadtrad Promenade · S",amt:1497,st:3,ts:Date.now()-9*864e5},{id:"o4",name:"Lars W.",bike:"Gravel Aasee · XL",amt:2580,st:0,ts:Date.now()-864e5}],
+ bookings:[{id:"b1",slot:d(1)+"T10",type:"inspect",name:"Paul S."},{id:"b2",slot:d(1)+"T14",type:"test",name:"Ayşe T."},{id:"b3",slot:d(2)+"T09",type:"ebike",name:"Ingrid M."},{id:"b4",slot:d(3)+"T16",type:"fit",name:"Tobias R."}]};}
+let DATA;try{DATA=JSON.parse(localStorage.getItem(DKEY)||"null");}catch(e){}if(!DATA||!Array.isArray(DATA.orders))DATA=seedData();
+const saveData=()=>{try{localStorage.setItem(DKEY,JSON.stringify(DATA));}catch(e){}};
+const saveCfg=()=>{try{localStorage.setItem(CKEY,JSON.stringify(cfg));}catch(e){}};
+function calc(c=cfg){const m=MODELS[c.model],dr=DRIVES[c.drive];let p=m.p+dr.p,kg=m.kg+dr.kg;
+ c.extras.forEach(x=>{if(EXTRAS[x]&&!(x==="light"&&c.model==="ebike")){p+=EXTRAS[x].p;kg+=EXTRAS[x].kg;}});
+ return{price:p,kg:Math.round(kg*10)/10,weeks:m.wk+dr.wk,size:sizeFor(c.height)};}
+
+/* ---------- bike drawing ---------- */
+function wheel(cx,cy,gravel){let s='';for(let i=0;i<16;i++){const a=i*Math.PI/8;s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+86*Math.cos(a)).toFixed(1)+'" y2="'+(cy+86*Math.sin(a)).toFixed(1)+'"/>';}
+ return '<circle cx="'+cx+'" cy="'+cy+'" r="94" fill="none" stroke="#151817" stroke-width="'+(gravel?14:10)+'"'+(gravel?' stroke-dasharray="3 3.5"':'')+'/><circle cx="'+cx+'" cy="'+cy+'" r="87" fill="none" stroke="#9aa39e" stroke-width="3"/><g class="spin" stroke="#b9c0bc" stroke-width="1.4">'+s+'</g><circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#2b302d"/>';}
+function bikeSVG(c,dark){
+ const col=COLORS[c.color][0],g=c.model==="gravel",e=c.model==="ebike",has=x=>c.extras.includes(x);
+ const R=[140,270],F=[460,270],B=[288,276],S=g?[262,138]:[250,140],Ht=g?[414,128]:[408,126],Hb=[424,176];
+ const fs='stroke="'+col+'" stroke-width="13" stroke-linecap="round" fill="none"';
+ let o=dark?'<defs><linearGradient id="gfade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="gfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect x="0" y="366" width="600" height="14" fill="url(#gfloor)"/><rect x="0" y="365" width="600" height="2" fill="url(#gfade)"/><ellipse cx="140" cy="366" rx="62" ry="6" fill="rgba(0,0,0,.45)"/><ellipse cx="460" cy="366" rx="62" ry="6" fill="rgba(0,0,0,.45)"/>':'<ellipse cx="300" cy="368" rx="250" ry="9" fill="rgba(17,21,19,.10)"/><ellipse cx="140" cy="366" rx="58" ry="5" fill="rgba(17,21,19,.18)"/><ellipse cx="460" cy="366" rx="58" ry="5" fill="rgba(17,21,19,.18)"/>';
+ if(has("fenders"))o+='<path d="M42 234 A104 104 0 0 1 192 180" fill="none" stroke="#2b302d" stroke-width="7" stroke-linecap="round"/><path d="M408 180 A104 104 0 0 1 560 243" fill="none" stroke="#2b302d" stroke-width="7" stroke-linecap="round"/>';
+ o+=wheel(R[0],R[1],g)+wheel(F[0],F[1],g);
+ const drv=c.drive==="belt"?'stroke="#3a3f3c" stroke-width="5"':'stroke="#59605c" stroke-width="3.5" stroke-dasharray="4 2"';
+ o+='<path d="M'+B[0]+' '+(B[1]-24)+' L'+R[0]+' '+(R[1]-12)+' M'+B[0]+' '+(B[1]+24)+' L'+R[0]+' '+(R[1]+12)+'" '+drv+' fill="none"/>';
+ o+='<circle cx="'+R[0]+'" cy="'+R[1]+'" r="14" fill="none" stroke="#59605c" stroke-width="4"/>';
+ if(has("rack"))o+='<path d="M236 168 L92 172 M110 172 L'+R[0]+' '+R[1]+' M150 171 L'+(R[0]+6)+' '+(R[1]-2)+'" stroke="#2b302d" stroke-width="6" stroke-linecap="round" fill="none"/>';
+ o+='<path d="M'+B+' L'+S+' L'+Ht+' L'+Hb+' Z M'+B+' L'+R+' L'+S+'" '+fs+'/>';
+ o+='<path d="M'+Ht+' L'+Hb+'" stroke="'+col+'" stroke-width="17" stroke-linecap="round"/>';
+ o+='<path d="M'+Hb+' Q'+(Hb[0]+30)+' '+(Hb[1]+60)+' '+F+'" stroke="'+(g?"#151817":col)+'" stroke-width="10" fill="none" stroke-linecap="round"/>';
+ if(e)o+='<path d="M'+(B[0]+20)+' '+(B[1]-20)+' L'+(Hb[0]-22)+' '+(Hb[1]+8)+'" stroke="#202422" stroke-width="22" stroke-linecap="round"/><path d="M'+(B[0]+28)+' '+(B[1]-28)+' L'+(B[0]+60)+' '+(B[1]-52)+'" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round"/><circle cx="'+B[0]+'" cy="'+B[1]+'" r="30" fill="#202422"/>';
+ o+='<circle cx="'+B[0]+'" cy="'+B[1]+'" r="'+(e?14:24)+'" fill="none" stroke="#3a3f3c" stroke-width="5"/><path d="M'+B[0]+' '+B[1]+' L'+(B[0]+14)+' '+(B[1]+46)+'" stroke="#2b302d" stroke-width="8" stroke-linecap="round"/><rect x="'+(B[0]+2)+'" y="'+(B[1]+42)+'" width="28" height="9" rx="3" fill="#151817"/>';
+ o+='<path d="M'+S+' L'+(S[0]-10)+' '+(S[1]-42)+'" stroke="#9aa39e" stroke-width="7" stroke-linecap="round"/><path d="M'+(S[0]-46)+' '+(S[1]-46)+' Q'+(S[0]-10)+' '+(S[1]-60)+' '+(S[0]+22)+' '+(S[1]-44)+' Q'+(S[0]-10)+' '+(S[1]-34)+' '+(S[0]-46)+' '+(S[1]-46)+'Z" fill="#151817"/>';
+ if(g)o+='<path d="M'+Ht+' L'+(Ht[0]+22)+' '+(Ht[1]-10)+' Q'+(Ht[0]+58)+' '+(Ht[1]-12)+' '+(Ht[0]+52)+' '+(Ht[1]+20)+' Q'+(Ht[0]+48)+' '+(Ht[1]+40)+' '+(Ht[0]+30)+' '+(Ht[1]+36)+'" stroke="#151817" stroke-width="8" fill="none" stroke-linecap="round"/>';
+ else o+='<path d="M'+Ht+' L'+(Ht[0]-4)+' '+(Ht[1]-36)+' Q'+(Ht[0]-10)+' '+(Ht[1]-46)+' '+(Ht[0]-50)+' '+(Ht[1]-40)+'" stroke="#151817" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="'+(Ht[0]-64)+'" y="'+(Ht[1]-47)+'" width="22" height="12" rx="5" fill="#5b3a26"/>';
+ if(has("light")||e)o+='<rect x="'+(Hb[0]+6)+'" y="'+(Hb[1]-26)+'" width="18" height="14" rx="4" fill="#151817"/><path d="M'+(Hb[0]+24)+' '+(Hb[1]-24)+' L'+(Hb[0]+90)+' '+(Hb[1]-40)+' L'+(Hb[0]+90)+' '+(Hb[1]+6)+' L'+(Hb[0]+24)+' '+(Hb[1]-14)+'Z" fill="rgba(255,226,120,.35)"/><rect x="'+(has("rack")?86:R[0]-10)+'" y="'+(has("rack")?166:R[1]-112)+'" width="12" height="9" rx="3" fill="#e0283a"/>';
+ if(has("lock"))o+='<path d="M'+(R[0]+26)+' '+(R[1]-56)+' a26 26 0 0 1 30 18" stroke="#151817" stroke-width="7" fill="none"/>';
+ if(has("kid"))o+='<rect x="'+(S[0]-26)+'" y="'+(S[1]+10)+'" width="16" height="10" rx="3" fill="#ff5a1f"/>';
+ return o;}
+function drawBikes(){$("#heroBike").innerHTML=bikeSVG(cfg,true);$("#cfgBike").innerHTML=bikeSVG(cfg,false);}
+
+/* ---------- i18n ---------- */
+const TX={de:{weeks:w=>w+" Wochen",lease:p=>"Dienstrad-Leasing ab ca. "+eur(p*0.03)+"/Monat (Beispiel)",sizeNote:(s,c)=>"Rahmen "+s[0]+" · "+s[1],
+ req:"Anfrage gespeichert. Sie ist jetzt in der Inhaber-Ansicht.",tobook:"Probefahrt-Termin auswählen und unten bestätigen.",
+ days:["So","Mo","Di","Mi","Do","Fr","Sa"],pickFirst:"Bitte erst einen freien Termin wählen.",fill:"Bitte Name und Telefon oder E-Mail angeben.",
+ booked:(t,s)=>"Gebucht: "+t+" am "+s+". Bestätigung kommt per SMS (Demo).",free:"frei",
+ kp:["Umsatz diesen Monat","Offene Aufträge","Termine diese Woche","Anfragen neu"],st:["Anfrage","Bestellt","In Montage","Abholbereit"],vs:"ggü. Vormonat",
+ hello:"Moin! Ich bin Speiche. Ich kann dir die passende Rahmengröße ausrechnen, ein Rad im Konfigurator zusammenstellen oder einen Termin buchen. Was brauchst du?",
+ chips:["Ich bin 182 cm, welches Rad?","E-Bike für den Weg zur Arbeit","Was kostet eine Inspektion?","Termin für Probefahrt morgen"],
+ live:"Demo",demo:"Demo · keine echte KI",ph:"Frag Speiche …",err:"Gerade nicht erreichbar. Ich antworte im Demo-Modus.",
+ tools:{get_catalog:"Katalog gelesen",recommend_size:"Größe berechnet",configure_bike:"Konfigurator eingestellt",get_free_slots:"Kalender geprüft",book_appointment:"Termin gebucht"}},
+ en:{weeks:w=>w+" weeks",lease:p=>"Bike leasing from approx. "+eur(p*0.03)+"/month (example)",sizeNote:(s,c)=>"Frame "+s[0]+" · "+s[1],
+ req:"Request saved. It is now in the owner view.",tobook:"Pick a test ride slot below and confirm.",
+ days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],pickFirst:"Please pick a free slot first.",fill:"Please enter your name and phone or email.",
+ booked:(t,s)=>"Booked: "+t+" on "+s+". Confirmation by text (demo).",free:"free",
+ kp:["Revenue this month","Open orders","Bookings this week","New requests"],st:["Request","Ordered","Being built","Ready"],vs:"vs last month",
+ hello:"Hi! I'm Speiche. I can work out your frame size, build a bike in the configurator or book an appointment. What do you need?",
+ chips:["I'm 182 cm, which bike?","E-bike for commuting","How much is a service?","Test ride tomorrow"],
+ live:"Demo",demo:"Demo · not real AI",ph:"Ask Speiche …",err:"Not reachable right now. I'll answer in demo mode.",
+ tools:{get_catalog:"Read the catalogue",recommend_size:"Worked out size",configure_bike:"Set the configurator",get_free_slots:"Checked the calendar",book_appointment:"Booked a slot"}}};
+const tx=()=>TX[L];
+
+/* ---------- configurator UI ---------- */
+function renderCfg(){
+ const r=calc();
+ $("#oModel").innerHTML=Object.entries(MODELS).map(([k,m])=>'<button type="button" class="opt" data-k="'+k+'" aria-pressed="'+(cfg.model===k)+'"><span><b>'+esc(m[L][0])+'</b><small>'+esc(m[L][1])+'</small></span><span class="pr num">'+(L==="de"?"ab ":"from ")+eur(m.p)+'</span></button>').join("");
+ const sw=Object.entries(COLORS).map(([k,c])=>'<button type="button" class="sw" style="--c:'+c[0]+'" data-c="'+k+'" aria-pressed="'+(cfg.color===k)+'" aria-label="'+esc(c[L==="de"?1:2])+'" title="'+esc(c[L==="de"?1:2])+'"></button>').join("");
+ $("#oColor").innerHTML=sw;$("#heroSw").innerHTML=sw;
+ $("#colName").textContent=COLORS[cfg.color][L==="de"?1:2];
+ $("#oDrive").innerHTML=Object.entries(DRIVES).map(([k,d])=>'<button type="button" class="opt" data-d="'+k+'" aria-pressed="'+(cfg.drive===k)+'"><span><b>'+esc(d[L][0])+'</b><small>'+esc(d[L][1])+'</small></span><span class="pr num">'+(d.p?"+ "+eur(d.p):(L==="de"?"inklusive":"included"))+'</span></button>').join("");
+ $("#oExtras").innerHTML=Object.entries(EXTRAS).map(([k,x])=>{const incl=k==="light"&&cfg.model==="ebike";return '<label class="opt"><span><b>'+esc(x[L])+'</b>'+(incl?'<small>'+(L==="de"?"beim E-Bike inklusive":"included on the e-bike")+'</small>':'')+'</span><span style="display:flex;gap:12px;align-items:center"><span class="pr num">'+(incl?"0 €":"+ "+eur(x.p))+'</span><input type="checkbox" data-x="'+k+'"'+(cfg.extras.includes(k)||incl?" checked":"")+(incl?" disabled":"")+'></span></label>';}).join("");
+ $("#height").value=cfg.height;$("#hVal").textContent=cfg.height+" cm";$("#sizeNote").textContent=tx().sizeNote(r.size);
+ $("#sSize").textContent=r.size[0]+" · "+r.size[1];$("#sWeight").textContent=(L==="de"?String(r.kg).replace(".",","):r.kg)+" kg";$("#sTime").textContent=tx().weeks(r.weeks);
+ $("#price").textContent=eur(r.price);$("#lease").textContent=tx().lease(r.price);
+ drawBikes();}
+function setCfg(p){Object.assign(cfg,p);saveCfg();renderCfg();}
+document.addEventListener("click",e=>{
+ const m=e.target.closest("[data-k]");if(m&&m.closest("#oModel")){setCfg({model:m.dataset.k});return;}
+ const c=e.target.closest(".sw[data-c]");if(c){setCfg({color:c.dataset.c});return;}
+ const d=e.target.closest("[data-d]");if(d){setCfg({drive:d.dataset.d});}});
+$("#oExtras").addEventListener("change",e=>{const x=e.target.dataset.x;if(!x)return;const s=new Set(cfg.extras);e.target.checked?s.add(x):s.delete(x);setCfg({extras:[...s]});});
+$("#height").addEventListener("input",e=>setCfg({height:+e.target.value}));
+function bikeLabel(c=cfg){return MODELS[c.model][L][0].replace(/[„“”"]/g,"")+" · "+calc(c).size[0];}
+$("#request").onclick=()=>{DATA.orders.unshift({id:"o"+Date.now().toString(36),name:L==="de"?"Website-Anfrage":"Website request",bike:bikeLabel(),amt:calc().price,st:0,ts:Date.now()});saveData();$("#cfgToast").textContent=tx().req;renderDash();};
+$("#toBook").onclick=()=>{bType="test";renderCal();$("#bmsg").className="bmsg";$("#bmsg").textContent=tx().tobook;document.getElementById("termin").scrollIntoView();};
+
+/* ---------- services ---------- */
+function renderSvc(){$("#svcList").innerHTML=SERVICES.map(s=>'<div class="srow"><div><b>'+esc(L==="de"?s[1]:s[2])+(s[6]?'<span class="badge">24 h</span>':'')+'</b><span>'+esc(L==="de"?s[3]:s[4])+'</span></div><em class="num">'+(s[5]?(s[0]==="express"?(L==="de"?"+ ":"+ "):"")+eur(s[5]):(L==="de"?"kostenlos":"free"))+'</em></div>').join("");}
+
+/* ---------- calendar ---------- */
+let bType="test",bSlot=null;
+function workDays(){const out=[],d=new Date();d.setHours(12,0,0,0);while(out.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0)out.push(new Date(d));}return out;}
+function hoursFor(d){return d.getDay()===6?[10,11,12,13]:[9,10,11,12,13,14,15,16,17];}
+function seededBusy(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h%10<3;}
+const isBooked=s=>DATA.bookings.some(b=>b.slot===s);
+const slotFree=s=>!isBooked(s)&&!seededBusy(s);
+function slotLabel(s){const d=new Date(s.slice(0,10)+"T12:00:00");return tx().days[d.getDay()]+" "+pad(d.getDate())+"."+pad(d.getMonth()+1)+", "+s.slice(11)+":00";}
+function typeName(t){const s=SERVICES.find(x=>x[0]===t);return s?(L==="de"?s[1]:s[2]):t;}
+function renderCal(){
+ $("#types").innerHTML=TYPES.map(t=>'<button type="button" data-t="'+t+'" aria-pressed="'+(bType===t)+'">'+esc(typeName(t))+'</button>').join("");
+ $("#week").innerHTML=workDays().map(d=>{const ds=ymd(d);return '<div class="day"><h3>'+tx().days[d.getDay()]+'<span>'+pad(d.getDate())+"."+pad(d.getMonth()+1)+'</span></h3>'+hoursFor(d).map(h=>{const s=ds+"T"+pad(h);return '<button type="button" class="slot" data-s="'+s+'"'+(slotFree(s)?'':' disabled')+' aria-pressed="'+(bSlot===s)+'">'+pad(h)+':00</button>';}).join("")+'</div>';}).join("");
+ $("#selTxt").textContent=bSlot?typeName(bType)+" · "+slotLabel(bSlot):"—";}
+$("#types").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){bType=b.dataset.t;renderCal();}});
+$("#week").addEventListener("click",e=>{const b=e.target.closest(".slot");if(b&&!b.disabled){bSlot=b.dataset.s;renderCal();}});
+function book(slot,type,name,contact){if(!slotFree(slot))return false;DATA.bookings.push({id:"b"+Date.now().toString(36),slot,type,name,contact,isNew:true});saveData();renderCal();renderDash();return true;}
+$("#bform").addEventListener("submit",e=>{e.preventDefault();const f=e.target,m=$("#bmsg");m.className="bmsg err";
+ if(!bSlot){m.textContent=tx().pickFirst;return;}const n=f.elements.name.value.trim(),c=f.elements.contact.value.trim();if(!n||!c){m.textContent=tx().fill;return;}
+ const s=bSlot;if(book(s,bType,n,c)){m.className="bmsg ok";m.textContent=tx().booked(typeName(bType),slotLabel(s));bSlot=null;f.reset();renderCal();}});
+
+/* ---------- assistant ---------- */
+let sample=null,aiLive=false,hist=[],busy=false;
+const msgs=$("#msgs");
+function bubble(t,who){const d=document.createElement("div");d.className="m "+who;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function setMode(){const m=$("#mode");m.textContent=aiLive?tx().live:tx().demo;m.classList.toggle("off",!aiLive);}
+function renderChips(){$("#chips").innerHTML=tx().chips.map(c=>'<button type="button">'+esc(c)+'</button>').join("");$("#cin").placeholder=tx().ph;}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)send(b.textContent);});
+$("#cform").addEventListener("submit",e=>{e.preventDefault();const v=$("#cin").value.trim();if(v){$("#cin").value="";send(v);}});
+function freeSlots(type,max=12){const out=[];for(const d of workDays()){for(const h of hoursFor(d)){const s=ymd(d)+"T"+pad(h);if(slotFree(s))out.push(s);}}return out.slice(0,max);}
+const TOOLS=[
+ {name:"get_catalog",description:"List bike models, colours, drivetrains and extras with ids, prices in EUR and delivery time, plus workshop services and prices.",inputSchema:{type:"object",properties:{}},
+  execute:()=>({models:Object.fromEntries(Object.entries(MODELS).map(([k,m])=>[k,{name:m.en[0],price_eur:m.p,delivery_weeks:m.wk}])),colors:Object.fromEntries(Object.entries(COLORS).map(([k,c])=>[k,c[2]])),drives:Object.fromEntries(Object.entries(DRIVES).map(([k,d])=>[k,{name:d.en[0],extra_eur:d.p}])),extras:Object.fromEntries(Object.entries(EXTRAS).map(([k,x])=>[k,{name:x.en,eur:x.p}])),services:SERVICES.map(s=>({id:s[0],name:s[2],eur:s[5]})),leasing:"Dienstrad leasing possible, approx. 3% of price per month as example"})},
+ {name:"recommend_size",description:"Work out the frame size for a rider's height in cm and set the height slider on the page.",inputSchema:{type:"object",properties:{height_cm:{type:"number"}},required:["height_cm"]},
+  execute:i=>{const h=Math.max(150,Math.min(205,Math.round(+i.height_cm||0)));if(!h)throw new Error("height missing");setCfg({height:h});const s=sizeFor(h);return{height_cm:h,frame_size:s[0],frame_length:s[1]};}},
+ {name:"configure_bike",description:"Set the configurator on the page so the customer sees the bike change. Only use ids from get_catalog. Returns price, weight and delivery time.",inputSchema:{type:"object",properties:{model:{type:"string",enum:Object.keys(MODELS)},color:{type:"string",enum:Object.keys(COLORS)},drive:{type:"string",enum:Object.keys(DRIVES)},extras:{type:"array",items:{type:"string",enum:Object.keys(EXTRAS)}},height_cm:{type:"number"}}},
+  execute:i=>{const p={};if(MODELS[i.model])p.model=i.model;if(COLORS[i.color])p.color=i.color;if(DRIVES[i.drive])p.drive=i.drive;if(Array.isArray(i.extras))p.extras=i.extras.filter(x=>EXTRAS[x]);if(i.height_cm)p.height=Math.max(150,Math.min(205,Math.round(+i.height_cm)));setCfg(p);const r=calc();setTimeout(()=>document.getElementById("konfig").scrollIntoView({behavior:"smooth"}),300);return{config:cfg,price_eur:r.price,weight_kg:r.kg,delivery_weeks:r.weeks,frame_size:r.size[0]};}},
+ {name:"get_free_slots",description:"Free appointment slots in the next 6 working days. Slot ids look like 2026-12-10T14 (date T hour).",inputSchema:{type:"object",properties:{}},execute:()=>({today:ymd(new Date()),free:freeSlots(null,14)})},
+ {name:"book_appointment",description:"Book a slot. Before calling, get the customer's name and phone or email and their clear confirmation of the slot.",inputSchema:{type:"object",properties:{slot:{type:"string"},type:{type:"string",enum:TYPES},name:{type:"string"},contact:{type:"string"}},required:["slot","type","name","contact"]},
+  execute:i=>{const s=String(i.slot||"").slice(0,13);if(!/^\d{4}-\d{2}-\d{2}T\d{2}$/.test(s))throw new Error("bad slot id");if(!book(s,TYPES.includes(i.type)?i.type:"test",String(i.name).slice(0,60),String(i.contact).slice(0,80)))throw new Error("slot not free");return{booked:true,slot:s,label:slotLabel(s)};}}];
+function sys(){return "You are Speiche, the friendly assistant of Speichenwerk, a (fictional, demo) bicycle workshop and custom bike builder in Münster, Germany. Reply in the customer's language (default "+(L==="de"?"German, informal 'du'":"English")+"). Keep replies short: 2 to 5 sentences, no markdown headings, no tables. Opening hours Mon–Fri 9–18, Sat 10–14. Use the tools: call get_catalog before quoting prices you are unsure of; when the customer gives a height, call recommend_size; when they want a bike, call configure_bike so they see it on the page; for appointments call get_free_slots, propose 2–3 options, and only call book_appointment after they gave a name and contact and confirmed. Never invent prices, slots or features. Today is "+ymd(new Date())+".";}
+function fallback(q){const t=q.toLowerCase(),de=L==="de";const hm=t.match(/(1[4-9]\d|20\d)\s*(cm)?/);
+ if(hm){const h=+hm[1];const model=/e-?bike|arbeit|commut|pendel/.test(t)?"ebike":/gravel|schotter|sport/.test(t)?"gravel":cfg.model;TOOLS[2].execute({model,height_cm:h});const r=calc();return de?"Bei "+h+" cm passt Rahmengröße "+r.size[0]+" ("+r.size[1]+"). Ich habe dir das "+MODELS[model].de[0]+" im Konfigurator eingestellt: "+eur(r.price)+", Lieferzeit "+r.weeks+" Wochen.":"At "+h+" cm, frame size "+r.size[0]+" ("+r.size[1]+") fits. I've set the "+MODELS[model].en[0]+" in the configurator: "+eur(r.price)+", delivery in "+r.weeks+" weeks.";}
+ if(/e-?bike|arbeit|commut|pendel/.test(t)){TOOLS[2].execute({model:"ebike",extras:["fenders","rack","lock"]});return de?"Für den Arbeitsweg empfehle ich das E-Bike „Kiepenkerl“ mit Schutzblechen, Gepäckträger und Rahmenschloss. Steht jetzt im Konfigurator: "+eur(calc().price)+". Über Dienstrad-Leasing wird es deutlich günstiger.":"For commuting I'd pick the “Kiepenkerl” e-bike with mudguards, rack and frame lock. It's now in the configurator: "+eur(calc().price)+". Bike leasing makes it much cheaper.";}
+ if(/inspektion|service|wartung|repar|kost|preis|price|cost/.test(t))return de?"Inspektion 69 €, E-Bike-Check 89 €, Bike-Fitting 119 €. Express-Reparatur kostet 29 € Aufschlag und ist am nächsten Tag fertig.":"Service check €69, e-bike check €89, bike fitting €119. Express repair is a €29 surcharge and ready the next day.";
+ if(/termin|probefahrt|book|test|morgen|tomorrow|slot/.test(t)){const f=freeSlots(null,3).map(slotLabel).join(" · ");return (de?"Freie Termine: ":"Free slots: ")+f+(de?". Wähl einen oben im Kalender, dann ist er sofort gebucht.":". Pick one in the calendar above and it's booked instantly.");}
+ if(/öffn|offen|open|hour|uhr/.test(t))return de?"Wir haben Mo–Fr 9–18 Uhr und Sa 10–14 Uhr geöffnet.":"We're open Mon–Fri 9am–6pm and Sat 10am–2pm.";
+ return de?"Das kann ich im Demo-Modus nicht beantworten. Frag mich nach Rahmengröße (z. B. „ich bin 178 cm“), E-Bikes, Preisen oder freien Terminen.":"I can't answer that in demo mode. Ask me about frame size (e.g. “I'm 178 cm”), e-bikes, prices or free slots.";}
+async function send(q){if(busy)return;busy=true;bubble(q,"me");
+ if(!aiLive){const w=bubble("","bot");w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';setTimeout(()=>{w.textContent=fallback(q);busy=false;msgs.scrollTop=1e6;},600);return;}
+ hist.push({role:"user",content:q});const w=bubble("","bot");w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+ const input=hist.map((m,i)=>i===0?{role:"user",content:sys()+"\n\nCustomer: "+m.content}:m);
+ const tools=TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.inputSchema,execute:async(inp)=>{bubble("✓ "+tx().tools[t.name],"tool");msgs.appendChild(w);return t.execute(inp||{});}}));
+ try{const r=await sample(input,{tools,cache:false,modelTier:"default",onText:({text})=>{if(text){w.textContent=text;msgs.scrollTop=1e6;}}});
+  w.textContent=r.text||"…";hist.push({role:"assistant",content:r.text||"…"});}
+ catch(err){if(err&&(err.code==="not_granted"))aiLive=false;setMode();w.textContent=tx().err+"\n\n"+fallback(q);hist.pop();}
+ busy=false;msgs.scrollTop=1e6;}
+function startChat(){msgs.innerHTML="";hist=[];bubble(tx().hello,"bot");renderChips();setMode();}
+
+
+/* ---------- dashboard ---------- */
+const WEEKS=[11850,9420,13310,12760,15120,10980,14650,17230,16080,18940,15770,19310];
+function renderDash(){
+ const now=new Date(),month=now.getMonth(),d=tx();
+ const monthOrders=DATA.orders.filter(o=>o.st>0&&new Date(o.ts).getMonth()===month).reduce((a,o)=>a+o.amt,0);
+ const rev=41230+monthOrders,open=DATA.orders.filter(o=>o.st>0&&o.st<3).length,wk=DATA.bookings.filter(b=>{const t=new Date(b.slot.slice(0,10)+"T12:00:00");return(t-now)<7*864e5&&(t-now)>-864e5;}).length,nw=DATA.orders.filter(o=>o.st===0).length;
+ const kv=[[eur(rev),'<small class="up">+12 % '+esc(d.vs)+'</small>'],[open,""],[wk,""],[nw,nw?'<small class="dn">'+(L==="de"?"bitte beantworten":"please reply")+'</small>':""]];
+ $("#kpis").innerHTML=d.kp.map((t,i)=>'<div><span>'+esc(t)+'</span><b class="num">'+esc(kv[i][0])+'</b>'+kv[i][1]+'</div>').join("");
+ const sh={city:0,gravel:0,ebike:0};DATA.orders.forEach(o=>{const k=/E-Bike/i.test(o.bike)?"ebike":/Gravel/i.test(o.bike)?"gravel":"city";sh[k]++;});const base={city:38,gravel:21,ebike:29};const tot=Object.keys(sh).reduce((a,k)=>a+sh[k]+base[k],0);
+ $("#share").innerHTML=Object.keys(sh).map(k=>{const v=sh[k]+base[k],p=Math.round(v/tot*100);return '<div class="r"><span>'+esc(MODELS[k][L][0].split(" ")[0].replace(/[„“”"]/g,""))+'</span><span class="t"><i style="width:'+p+'%"></i></span><b>'+p+' %</b></div>';}).join("");
+ $("#load").innerHTML=workDays().slice(0,5).map(day=>{const ds=ymd(day),hs=hoursFor(day),used=hs.filter(h=>!slotFree(ds+"T"+pad(h))).length,p=Math.round(used/hs.length*100);return '<div class="r"><span>'+esc(d.days[day.getDay()]+" "+pad(day.getDate())+".")+'</span><span class="t"><i style="width:'+p+'%;background:'+(p>70?"var(--orange)":"var(--green)")+'"></i></span><b>'+p+' %</b></div>';}).join("");
+ $("#ordCount").textContent=DATA.orders.length;
+ $("#orders").innerHTML=DATA.orders.map(o=>'<tr><td><b>'+esc(o.name)+'</b></td><td class="hide-s">'+esc(o.bike)+'</td><td class="r num">'+eur(o.amt)+'</td><td><select data-o="'+esc(o.id)+'" aria-label="Status">'+d.st.map((s,i)=>'<option value="'+i+'"'+(i===o.st?" selected":"")+'>'+esc(s)+'</option>').join("")+'</select></td></tr>').join("");
+ const up=DATA.bookings.filter(b=>b.slot>=ymd(now)).sort((a,b)=>a.slot.localeCompare(b.slot)).slice(0,8);
+ $("#tl").innerHTML=up.map(b=>'<div class="'+(b.isNew?"new":"")+'"><b>'+esc(slotLabel(b.slot).split(", ")[0])+'<small>'+esc(b.slot.slice(11))+':00</small></b><span><b>'+esc(b.name)+'</b><small>'+esc(typeName(b.type))+(b.isNew?(L==="de"?" · neu":" · new"):"")+'</small></span></div>').join("")||'<p style="color:var(--mute)">—</p>';
+ drawChart();}
+$("#orders").addEventListener("change",e=>{const id=e.target.dataset.o;const o=DATA.orders.find(x=>x.id===id);if(o){o.st=+e.target.value;saveData();renderDash();}});
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7);}
+const svg=$("#chart");
+function drawChart(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const pl=W<420?8:44,pb=26,pt=10,max=22000,n=WEEKS.length,bw=(W-pl-8)/n;
+ const extra=DATA.orders.filter(o=>o.st>0&&Date.now()-o.ts<7*864e5).reduce((a,o)=>a+o.amt,0);const vals=WEEKS.slice();vals[n-1]+=extra;
+ let s='';if(W>=420)[0,10000,20000].forEach(v=>{const y=pt+(H-pt-pb)*(1-v/max);s+='<line x1="'+pl+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e3e8e4"/><text x="'+(pl-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#58605b">'+(v/1000)+'k</text>';});
+ vals.forEach((v,i)=>{const h=(H-pt-pb)*Math.min(v,max)/max,x=pl+i*bw+bw*.18,y=H-pb-h;s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*.64).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="5" fill="'+(i===n-1?"#ff5a1f":"#0f3d2e")+'"><title>'+eur(v)+'</title></rect>';if(W>=420||i%3===2)s+='<text x="'+(x+bw*.32).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#58605b">'+(L==="de"?"KW":"W")+isoWeek(new Date(Date.now()-(n-1-i)*7*864e5))+'</text>';});
+ svg.innerHTML=s;}
+const ro=new ResizeObserver(drawChart);ro.observe(svg);
+$("#reset").onclick=()=>{DATA=seedData();saveData();renderDash();renderCal();};
+
+/* ---------- i18n + routing ---------- */
+function i18n(){document.documentElement.lang=L;
+ $$("[data-de]").forEach(el=>{el.textContent=el.getAttribute("data-"+L);});
+ $("#l-de").setAttribute("aria-pressed",L==="de");$("#l-en").setAttribute("aria-pressed",L==="en");
+ renderCfg();renderSvc();renderCal();renderDash();if(!hist.length)startChat();else{renderChips();setMode();}}
+function setL(l){L=l;try{localStorage.setItem("sw-lang",l);}catch(e){}i18n();}
+$("#l-de").onclick=()=>setL("de");$("#l-en").onclick=()=>setL("en");
+function route(){const h=location.hash.slice(1),d=h==="dashboard";$("#dashboard").hidden=!d;$("#site").hidden=d;
+ document.title=d?(L==="de"?"Inhaber-Ansicht · Speichenwerk":"Owner view · Speichenwerk"):"Speichenwerk Münster — Fahrradmanufaktur";
+ if(d){window.scrollTo(0,0);renderDash();}else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView();}}
+window.addEventListener("hashchange",route);
+i18n();route();
+}
+</script>
+</body>
+</html>
